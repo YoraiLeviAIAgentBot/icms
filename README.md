@@ -117,4 +117,4 @@ All runs together:
 
 ## Credit and licence
 
-The method is Interpretable Context Methodology, by Jake Van Clief and David McDermott: [paper](https://arxiv.org/abs/2603.16021), [their repository](https://github.com/RinDig/icm-architect). The rules in the `_shared/method.md` files are adapted from that repository, under its MIT licence. Everything here is under the [MIT licence](LICENSE).
+The method is Interpretable Context Methodology, by Jake Van Clief and David McDermott: [paper](https://arxiv.org/abs/2603.16021), [their repository](https://github.com/RinDig/icm-architect). The rules in the `_shared/method.md` files are adapted from that repository, under its MIT licence ([notice](THIRD_PARTY_NOTICES.md)). Everything here is under the [MIT licence](LICENSE).
