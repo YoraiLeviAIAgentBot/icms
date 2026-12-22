@@ -127,7 +127,7 @@ To use the new ICM, do as with these, each time the work comes up: make a fresh 
 |---|---|---|
 | `cold-reader` | when a reader's stop over wording or order is minor; cutting a long piece without losing a fact silently (the verdict's list of dropped facts was not tried) | asking you, and waiting, when a fact is missing while you are there |
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
-| `icm-about-icm` | nothing | a change made after a passed trial is tried again, or named as untried |
+| `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
 | `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true |
 
 All runs together:
@@ -137,7 +137,7 @@ All runs together:
 - `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
 - In our runs each agent was a session of its own, and the readers of `cold-reader` sat in a separate folder. The agents that Claude Code starts by itself work in your folder. `cold-reader` then only tells its readers not to look at the answers, and its verdict says so. We have not tried that way.
-- `icm-about-icm` made four new ICMs, and each passed a trial by a new agent.
+- `icm-about-icm` made six new ICMs, and each passed a trial by a new agent. In the last one every rule we looked for came through from the source, and none of the private details we had planted in it.
 - `think-tank` carried out five projects: a checklist, a survey of repeated work, the building of `cold-reader` and of `decision-session`, and three papers for lending out tools. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
 
 ## Credit and licence
