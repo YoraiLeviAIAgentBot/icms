@@ -180,13 +180,17 @@ For whoever does the work, `output/requests.md` has one row per request: the wor
 
 > Make `checklist.md`: a one-page checklist a person uses to decide whether an ICM folder is standalone. Publishing: not allowed. Limits: at most 3 rounds.
 
+The version you download begins with two rounds more, so write 5 where we wrote 3.
+
 **Type** "Carry out the request in topic/request.md" to an agent started in your copy.
+
+**What happens.** The agent becomes the lead and starts other agents, each with a role. First each one introduces itself: who it is, what it expects to be hard, what it needs from whom. Then they settle who is missing, who is not needed, and who answers which question. Only then they work, in short rounds, and a new agent checks each round. Every third working round they may change the team and their own way of working.
 
 **Find** the result in `stages/02_rounds/output/product/` and the report in `stages/03_page/output/page.md`. It publishes nothing unless your request allows it and says where. If you allow it, also say which names and words must never appear. If it may not publish, the report says: `not published: not allowed, not checked for a push`. That is the normal end, not an error. Your result is there, but the checks for private data, secrets and links were not run on it, so do not put it online as if they had been.
 
 **If the run stops halfway,** start a new agent in the same folder and type "Go on with the run in this folder". It sees from the files where to go on.
 
-**Cost:** not measured for this small run. Three short papers took 152,800 written tokens, 7.30 million in all, in about 24 minutes. Our largest, which built `request-audit`, wrote 720,000 tokens, 52.5 million in all.
+**Cost:** not measured for this small run. Three short papers took 152,800 written tokens, 7.30 million in all, in about 24 minutes. A large one, which built `request-audit`, wrote 720,000 tokens, 52.5 million in all. With the introductions and roles, the one that built `conversation-debrief` wrote about 966,000 tokens, 71 million in all, with 36 agents.
 
 **There is no token limit** unless your request names one, for example "Limits: at most 5 million tokens". Say in the request, too, whether you can answer questions.
 
@@ -202,7 +206,7 @@ For whoever does the work, `output/requests.md` has one row per request: the wor
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
 | `request-audit` | 37 concrete cases with three new agents, such as something a supplier confirmed but that has not happened yet, or two people who want opposite things | the lines for using a second session or no second reader at all, for an answer with only secrets left open, for a change after a passed check, and all changes made after the first real project (see below) |
-| `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true |
+| `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true; the last changes, such as a question to the aim of the request, and what to do when only a few agents may run at once |
 
 All runs together:
 
@@ -215,7 +219,7 @@ All runs together:
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
 - In our runs each agent was a session of its own, and the readers of `cold-reader` sat in a separate folder. The agents that Claude Code starts by itself work in your folder. `cold-reader` then only tells its readers not to look at the answers, and its verdict says so. We have not tried that way.
 - `icm-about-icm` made six new ICMs, and each passed a trial by a new agent. In the last one every rule we looked for came through from the source, and none of the private details we had planted in it.
-- `think-tank` carried out six projects: a checklist, a survey of repeated work, the building of `cold-reader`, of `decision-session` and of `request-audit`, and three papers for lending out tools. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
+- `think-tank` carried out eight projects. Seven began without introductions: a checklist, a survey of repeated work, the building of `cold-reader`, of `decision-session` and of `request-audit`, three papers for lending out tools, and a plan for agents that work together. One began with them: the building of `conversation-debrief`. There the rounds changed the team: a role was added that writes the test and keeps its answers from the builder. We did not compare the two ways on the same project. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
 
 ## Credit and licence
 

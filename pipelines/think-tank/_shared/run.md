@@ -5,11 +5,16 @@ Mark: `blocking` that each limit exists; `growth` its number.
 
 - Depth: the first tank is depth 0; no tank is made below depth 2.
 - Budget: no token ceiling unless `topic/request.md` names one; then the lead checks it before each round, and a child's ceiling comes out of its parent's remainder. The report gives the measured tokens, or the number of agent starts where tokens are not reported.
-- Rounds: after 12 rounds, stop and report what is open.
+- Rounds: after 14 rounds, `intro` and `roles` included, stop and report what is open.
 - Fails: after 3 failed checks in a row on one stage or round, stop and report.
 - Done: all questions answered, no `blocking` guess left, and each thing the request asks for exists and passes its check, or has a written reason why not. Answers alone are not done.
 
 Hitting a limit is reported to the owner, in `stages/03_page/output/page.md`, as unfinished, never as done.
+
+## When places are short
+Mark: `growth`.
+
+A machine may let only a few agents live at once, shared with other runs. Then start roles in turns, stop each one that is done, and keep trying for a place with short waits. Before you send a task again, look whether the first one arrived: a refused start can leave its task waiting. Never stop an agent of another run.
 
 ## Child tank or artifact
 Mark: `soft`.
@@ -50,7 +55,19 @@ A fact that nobody supplied is asked for or marked `unknown`, never invented.
 
 Quality is judged by the walk test and the guesses, not by length. Long content moves to a linked file.
 
+## Trials
+Mark: `growth`.
+
+- Before a trial, one role that is neither the builder nor the product owner writes its material: the input, the card for a player, and the result to expect. Until the trial is over it gives no remarks on the product, because whoever knows the expected result steers the text towards it. It shows, by trying it, that the expected result is true of the material, and names other answers that are also right. All of it lies beside this tank's folder, never inside; `due.md` names it as off limits for the builder and the reader.
+- Each session of a trial gets a folder of its own with only what it may see: the player its card, the checkers the expected result. If the product is used again and again, each occasion gets a fresh reader, so that only the product's own files carry over. A reader who judges one page alone gets that page in a folder of its own: many agents load the `AGENTS.md` around a file by themselves.
+- Each reader starts in a fresh copy of the product, beside the tank too, never in a copy another reader used. The product's own `AGENTS.md` is the one it loads. Readers and players do not know this tank; the lead writes their lines in `tree.log`.
+- Two checkers, apart, compare what the reader made with the expected result, then settle where they differ. A reader can finish, sure of itself, and be wrong. Where the expected result and the product define a word differently, settle before the trial how it is scored, and report both numbers, the strict one first.
+- After a trial, the roles that write the product hear which acts were wrong and which lines led there, nothing of the material.
+- A second trial takes another case, one that holds what the repairs changed. The same case again shows only that the repairs fit it.
+- Before the last round closes, one fresh reader who did not take part says for about ten concrete cases what it would do and which line says so, and names only places where two lines lead to different acts or where it could not act. Repair those.
+- After a repair behind the last trial: try it again, or name the changed lines as untried in the report.
+
 ## Meaning check
 Mark: `growth`.
 
-A fresh agent gets the source line, the lines around it that say what it is about, and the text that uses it, nothing else. It states what each says, then answers `same`, `narrower`, `wider` or `different`. Anything but `same` is fixed or labeled as the tank's own reading.
+A fresh agent, started in a folder of its own beside the tank, gets the source line, the lines around it that say what it is about, and the text that uses it, nothing else. It states what each says, then answers `same`, `narrower`, `wider` or `different`. Anything but `same` is fixed or labeled as the tank's own reading.
