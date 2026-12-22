@@ -14,6 +14,7 @@ You need an AI agent that can read and write files on your computer, such as Cla
 | [`pipelines/decision-session`](pipelines/decision-session/) | Finds the few open choices of a plan that only one person can make, settles them with that person one at a time, and keeps the list |
 | [`pipelines/icm-about-icm`](pipelines/icm-about-icm/) | Turns work you do again and again into a new ICM |
 | [`pipelines/plan-review-loop`](pipelines/plan-review-loop/) | Has a plan tested by reviewers who did not write it, one new one per round, until nothing serious is open or the limit is reached |
+| [`pipelines/raw-to-public`](pipelines/raw-to-public/) | Turns private notes, logs or your own instructions into a method strangers can use, without pointing to the people in them |
 | [`pipelines/request-audit`](pipelines/request-audit/) | Finds everything one person asked for over weeks or months, and shows with proof what became of each request |
 | [`pipelines/think-tank`](pipelines/think-tank/) | Has a group of agents, each with a role, plan and carry out one project |
 
@@ -23,7 +24,7 @@ Each folder works alone. To start:
 2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job; only two keep one copy, run after run: `backlog-with-proof` for one list, `conversation-debrief` for all your talks.
 3. Start your agent inside that copy and type your request. With Claude Code: open a terminal in the folder and type `claude`. The agent finds its instructions by itself, in `AGENTS.md`; if it does not, tell it to start there. The examples below show what to type.
 
-`cold-reader`, `icm-about-icm`, `plan-review-loop` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. For `plan-review-loop`, a new person or a new chat window for each round will do as well. `backlog-with-proof` and `request-audit` need one for a second reading; without that they ask you to open a second conversation. `conversation-debrief` works alone. `decision-session` also does; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
+`cold-reader`, `icm-about-icm`, `plan-review-loop`, `raw-to-public` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. For `plan-review-loop`, a new person or a new chat window for each round will do as well. `backlog-with-proof` and `request-audit` need one for a second reading; without that they ask you to open a second conversation. `conversation-debrief` works alone. `decision-session` also does; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
 
 Costs below are in tokens, the pieces of text an AI service counts. What they cost in money depends on your plan. Each large total is mostly the same text, read again at every step; many services charge less for that.
 
@@ -166,6 +167,24 @@ This is a test on an invented plan: a tool library, where people borrow drills a
 
 **Cost:** not measured for one run.
 
+## `raw-to-public`: one real start
+
+This is a test on an invented case: a firm that clears homes, whose instructions for its agent were full of its own names and cases.
+
+**Bring** the material, such as notes, logs or an instruction folder, and a list of names and words that must never go out.
+
+**Type** this to an agent started in your copy:
+
+> Read AGENTS.md. My material is in (place). I want to publish what we learned from it as (name).
+
+**What happens.** The agent asks you its questions once. It writes down in new words what was learned, and then a method for strangers, best through a new agent that never saw your records. Three new agents read the result: one tries to find real people in it, one compares it with what happened, one uses it for a job. What they find is repaired and read again. Then the agent asks for your clear yes. Nothing goes out without it.
+
+**Find** the public text in `public/`, in a work folder outside your copy. Everything else in that folder stays private. In this test none of the 24 hidden pointers to people got through, and all 24 useful lessons were kept, though four details were lost.
+
+**Know this before you start.** It cannot promise that nobody is recognised: somebody who was there knows things no reader here knows. It is no anonymising in the sense of any law. The provider of your agent's model gets what the agent reads.
+
+**Cost:** tokens not measured. The two tests took about 21 and 33 minutes.
+
 ## `request-audit`: one real start
 
 This is a test on an invented case: a couple, Fenna and Rasmus, and Lio, who plans their wedding party.
@@ -225,6 +244,7 @@ The version you download begins with two rounds more, so write 5 where we wrote 
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
 | `plan-review-loop` | 12 concrete cases with one new agent, such as an answer "I don't know" and a fix that leaves a choice open | those two repairs in a whole run, the rule that the fixer tries the new text first, seven later repairs of wording, and working with chat windows only |
+| `raw-to-public` | the repairs after the first case and a first check, used in the whole second case | all repairs after the closing check, which had said `fail` with 15 findings; comparing the wording with the records as a point of its own; an owner who says no; a new lesson into a method that is already public |
 | `request-audit` | 37 concrete cases with three new agents, such as something a supplier confirmed but that has not happened yet, or two people who want opposite things | the lines for using a second session or no second reader at all, for an answer with only secrets left open, for a change after a passed check, and all changes made after the first real project (see below) |
 | `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true; the last changes, such as a question to the aim of the request, and what to do when only a few agents may run at once |
 
@@ -236,6 +256,7 @@ All runs together:
 - `conversation-debrief` was tried on two invented series. With transcripts, three talks of 111 to 120 turns: 7 of the 8 things we had hidden were judged right, 1 half right. With notes only, two talks: 11 of 12 right, 1 half right; the same notes once more after repairs gave the same score. Those who wrote the ICM had read the list of kinds of traps, so the scores may be too good. Nobody knows yet whether its advice helps a real person, or whether people keep it up. Not tried: talks of more than two people, and a debrief stopped halfway (only single cases of it). Since then an agent used it once on a real voice call of its own: one old fault had come back, three new changes were written. That use brought two repairs, for an agent that was in the talk itself and for records whose lines are out of order. Nobody else checked this debrief, and the repairs have not been run again.
 - `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
 - `plan-review-loop` was tried on two invented plans, a move to a new system and a garden design. All seven serious faults we had planted were found in the first round and fixed. The first plan ended with `go with fixes` after nine rounds, the second with `not ready` at its limit of three. In the second, two faults that stood in the plan from the start were seen only in the third round: a `go` means that one careful reader found nothing more. All reviewers were the same AI model.
+- `raw-to-public` was tried on two invented cases: records of talks, and an instruction folder. None of the 23 and 24 hidden pointers to people got through. Of the useful lessons, 17 of 18 were kept and one half; in the second case all 24, with four details lost, three flaws brought in, and two lessons that claimed more than the records show. A stranger used the first result: 11 of 12 points, one half. In the second case a new agent did the owner's next job with the public version: 12 of 13, one half. In that case 24 percent of the first public text was still the owner's own wording, in the last 0.4 percent, so comparing the two is now a step of its own. All agents were the same AI model, and one agent made both the traps and the marks. No real person has tried it. Not tried: pictures, and sending something to a real public place.
 - `request-audit` was tried on two invented cases. In the first it found all 48 requests and judged 46 rightly; it called two done that were not, and we changed that rule. In the second it found all 22 and judged 14 as our answers did. Five of the other eight were confirmed but still ahead: our answers called them done, the ICM says `in progress`, and we kept that. Then it was run once on a real project: five days of long conversations. It found many open requests nobody had listed. Its last reader refused the first answer: one request called done was not, and several said to be untold had been told. We changed the rules that let this through, and other places where the agent had to guess. Those changes have only been read, not run. Not tried: a stop halfway, and asking you a question.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
 - In our runs each agent was a session of its own, and the readers of `cold-reader` sat in a separate folder. The agents that Claude Code starts by itself work in your folder. `cold-reader` then only tells its readers not to look at the answers, and its verdict says so. We have not tried that way.

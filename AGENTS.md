@@ -11,6 +11,7 @@ Start in the folder of the ICM you want and read its `AGENTS.md`. Each ICM is st
 | have a plan or design tested by new reviewers until nothing serious is open | [pipelines/plan-review-loop/AGENTS.md](pipelines/plan-review-loop/AGENTS.md) |
 | find out, with proof, what is still true on a list of old open items | [pipelines/backlog-with-proof/AGENTS.md](pipelines/backlog-with-proof/AGENTS.md) |
 | find everything a person asked for over weeks, and what became of each request | [pipelines/request-audit/AGENTS.md](pipelines/request-audit/AGENTS.md) |
+| turn private notes or instructions into a method that can be public | [pipelines/raw-to-public/AGENTS.md](pipelines/raw-to-public/AGENTS.md) |
 | plan and run a project with several agents | [pipelines/think-tank/AGENTS.md](pipelines/think-tank/AGENTS.md) |
 
 ## Layout
