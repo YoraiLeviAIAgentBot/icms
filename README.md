@@ -8,6 +8,7 @@ You need an AI agent that can read and write files on your computer, such as Cla
 
 | Folder | What it does for you |
 |---|---|
+| [`pipelines/backlog-with-proof`](pipelines/backlog-with-proof/) | Goes through a list of old open items, says of each with proof what is still true, and closes only what the owner approves |
 | [`pipelines/cold-reader`](pipelines/cold-reader/) | Tests a text on readers who know nothing about it, and repairs it until they understand it, or a limit is reached |
 | [`pipelines/decision-session`](pipelines/decision-session/) | Finds the few open choices of a plan that only one person can make, settles them with that person one at a time, and keeps the list |
 | [`pipelines/icm-about-icm`](pipelines/icm-about-icm/) | Turns work you do again and again into a new ICM |
@@ -16,12 +17,32 @@ You need an AI agent that can read and write files on your computer, such as Cla
 Each folder works alone. To start:
 
 1. Get the files: on GitHub, choose Code, then Download ZIP, and unpack it. Or run `git clone`.
-2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job.
+2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job; only `backlog-with-proof` keeps one copy for one list, run after run.
 3. Start your agent inside that copy and type your request. With Claude Code: open a terminal in the folder and type `claude`. The agent finds its instructions by itself, in `AGENTS.md`; if it does not, tell it to start there. The examples below show what to type.
 
-`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `decision-session` also works without that; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
+`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `backlog-with-proof` needs one for its second reading; without that it asks you to open a second conversation. `decision-session` also works alone; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
 
 Costs below are in tokens, the pieces of text an AI service counts. What they cost in money depends on your plan. Each large total is mostly the same text, read again at every step; many services charge less for that.
+
+## `backlog-with-proof`: one real start
+
+This is a test on an invented list: the 79 open items of a pottery studio. Another agent played Maren, who runs it.
+
+**Bring** the list, in any form the agent can read, and the name of the person who may decide about it. The agent must also be able to look where the results are used: for a web page, the page itself.
+
+**Type** this to an agent started in your copy:
+
+> Follow AGENTS.md. The list is <where>. Its owner is <who>.
+
+**What happens.** The agent counts the list in two ways, because tools hide items. It looks at each item at the place where the asker would look; "it says done" does not count. A second, new agent judges every item that could close, without seeing the first answer. Then the owner gets one message: groups to close by letter, up to seven questions, and why the pile grew. Nothing in the list changes before the owner's yes.
+
+Maren wrote back: "Yes, all fine, go ahead. I have a class in five minutes." That closed the groups a plain yes covers: finished, or held by another item. Everything that would lose something stayed open, because the message had said it must be named. So 27 items were closed, and 16 still waited for a decision.
+
+**Find** in `runs/<date>_<list>/`: one row per item with its proof in `rows/`, the message in `report.md`, and what was closed, with the way to bring each item back, in `closed.tsv`.
+
+**Come back another day** with the same sentence. It goes on with the run that is not finished.
+
+**Cost** of this run: under ten minutes to the first message, 42,200 tokens written, 2.14 million in all, both agents included.
 
 ## `cold-reader`: one real start
 
@@ -125,6 +146,7 @@ To use the new ICM, do as with these, each time the work comes up: make a fresh 
 
 | ICM | Tried by new agents | Only read, not run |
 |---|---|---|
+| `backlog-with-proof` | an owner who ends an item, also with a condition; bringing back an item somebody objects to | the line for an ending with a condition (added last), and other small repairs |
 | `cold-reader` | when a reader's stop over wording or order is minor; cutting a long piece without losing a fact silently (the verdict's list of dropped facts was not tried) | asking you, and waiting, when a fact is missing while you are there |
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
@@ -133,6 +155,7 @@ To use the new ICM, do as with these, each time the work comes up: make a fresh 
 All runs together:
 
 - Only AI agents have tested these, on our own tasks. The readers, the scorers and the users who answered questions were AI agents too. No person outside has tried them yet.
+- `backlog-with-proof` was tried on two invented lists: 79 items, and 29 branches that were never merged. Of the 108 verdicts, 104 agreed with the answers we had written down before, 3 could be defended, and 1 was wrong; both readers missed that one, and the branch stayed. Of 48 closings, one was brought back later, because a visitor found that the thing did not work, and one rested on a condition nobody had confirmed; we changed the text for the second. Not tried: a real list, more than 79 items, a batch judged twice, a second message to the owner, a month without an answer, and working without Python.
 - `cold-reader` was tried four times, on two invented pages. Each time it stopped to ask for a missing fact. The two runs that got an answer ended with `ready`. Pictures, slides and a human reader were not tried.
 - `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
