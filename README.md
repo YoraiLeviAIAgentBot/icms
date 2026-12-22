@@ -12,6 +12,7 @@ You need an AI agent that can read and write files on your computer, such as Cla
 | [`pipelines/cold-reader`](pipelines/cold-reader/) | Tests a text on readers who know nothing about it, and repairs it until they understand it, or a limit is reached |
 | [`pipelines/decision-session`](pipelines/decision-session/) | Finds the few open choices of a plan that only one person can make, settles them with that person one at a time, and keeps the list |
 | [`pipelines/icm-about-icm`](pipelines/icm-about-icm/) | Turns work you do again and again into a new ICM |
+| [`pipelines/request-audit`](pipelines/request-audit/) | Finds everything one person asked for over weeks or months, and shows with proof what became of each request |
 | [`pipelines/think-tank`](pipelines/think-tank/) | Has a group of agents, each with a role, plan and carry out one project |
 
 Each folder works alone. To start:
@@ -20,7 +21,7 @@ Each folder works alone. To start:
 2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job; only `backlog-with-proof` keeps one copy for one list, run after run.
 3. Start your agent inside that copy and type your request. With Claude Code: open a terminal in the folder and type `claude`. The agent finds its instructions by itself, in `AGENTS.md`; if it does not, tell it to start there. The examples below show what to type.
 
-`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `backlog-with-proof` needs one for its second reading; without that it asks you to open a second conversation. `decision-session` also works alone; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
+`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `backlog-with-proof` and `request-audit` need one for a second reading; without that they ask you to open a second conversation. `decision-session` also works alone; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
 
 Costs below are in tokens, the pieces of text an AI service counts. What they cost in money depends on your plan. Each large total is mostly the same text, read again at every step; many services charge less for that.
 
@@ -122,6 +123,31 @@ Add where the new folder should go, outside this one. The agent may ask you abou
 
 To use the new ICM, do as with these, each time the work comes up: make a fresh copy of its folder, start your agent in the copy, and type what this week's or this month's work is.
 
+## `request-audit`: one real start
+
+This is a test on an invented case: a couple, Fenna and Rasmus, and Lio, who plans their wedding party.
+
+**Bring** what the person said and was told (messages, mail, notes, pictures), the task list if there is one, and the work as it is now.
+
+**Put** it in `input/sources/`, `input/list/` and `input/work/` of your copy, and fill in `input/job.md` as far as you can.
+
+**Type** "Run the audit." to an agent started in your copy.
+
+**What happens.** The agent reads every source and copies each wish in the person's own words. Then it searches a second way, from what others left behind: "as you asked", "done", a list item nobody can explain. A second, new agent tests a sample without seeing what was found. Then the agent opens the work where the person would look, and tries each thing. "Done" in a list proves nothing. It repairs nothing and sends nothing.
+
+**Find** half a page for the person in `output/answer.md`. Two points from this test:
+
+> - **The bus.** I wrote that it was booked. It is only held until 15 January; the deposit is not paid. Without it, people have to drive.
+> - **A photo of the first dance.** I wrote "booked as you wanted", but Ines leaves at eight and you dance at nine.
+
+For whoever does the work, `output/requests.md` has one row per request: the words, the proof, and whether the person was told the truth about it.
+
+**Keep your copy private.** It holds the person's words, and what one of two people may have told you in confidence.
+
+**Requests from one day** do not need this folder. Its own page gives you a prompt that is enough.
+
+**Cost** of this test: about 7 minutes, 39,100 tokens written, plus what the two second readers wrote; 2.5 million in all. A larger one, with 48 requests, took about 14 minutes and 4.7 million in all.
+
 ## `think-tank`: one real start
 
 **Bring** one project, and say what must exist at the end.
@@ -136,7 +162,7 @@ To use the new ICM, do as with these, each time the work comes up: make a fresh 
 
 **If the run stops halfway,** start a new agent in the same folder and type "Go on with the run in this folder". It sees from the files where to go on.
 
-**Cost:** not measured for this small run. Three short papers took 152,800 written tokens, 7.30 million in all, in about 24 minutes. Our largest, which built `cold-reader`, wrote 404,000 tokens, 25.26 million in all, in about 65 minutes of work.
+**Cost:** not measured for this small run. Three short papers took 152,800 written tokens, 7.30 million in all, in about 24 minutes. Our largest, which built `request-audit`, wrote 720,000 tokens, 52.5 million in all.
 
 **There is no token limit** unless your request names one, for example "Limits: at most 5 million tokens". Say in the request, too, whether you can answer questions.
 
@@ -150,6 +176,7 @@ To use the new ICM, do as with these, each time the work comes up: make a fresh 
 | `cold-reader` | when a reader's stop over wording or order is minor; cutting a long piece without losing a fact silently (the verdict's list of dropped facts was not tried) | asking you, and waiting, when a fact is missing while you are there |
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
+| `request-audit` | 37 concrete cases with three new agents, such as something a supplier confirmed but that has not happened yet, or two people who want opposite things | the lines for using a second session or no second reader at all, for an answer with only secrets left open, and for a change after a passed check |
 | `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true |
 
 All runs together:
@@ -158,10 +185,11 @@ All runs together:
 - `backlog-with-proof` was tried on two invented lists: 79 items, and 29 branches that were never merged. Of the 108 verdicts, 104 agreed with the answers we had written down before, 3 could be defended, and 1 was wrong; both readers missed that one, and the branch stayed. Of 48 closings, one was brought back later, because a visitor found that the thing did not work, and one rested on a condition nobody had confirmed; we changed the text for the second. Not tried: a real list, more than 79 items, a batch judged twice, a second message to the owner, a month without an answer, and working without Python.
 - `cold-reader` was tried four times, on two invented pages. Each time it stopped to ask for a missing fact. The two runs that got an answer ended with `ready`. Pictures, slides and a human reader were not tried.
 - `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
+- `request-audit` was tried on two invented cases. In the first it found all 48 requests and judged 46 rightly; it called two done that were not, and we changed that rule. In the second it found all 22 and judged 14 as our answers did. Five of the other eight were confirmed but still ahead: our answers called them done, the ICM says `in progress`, and we kept that. Not tried: a real project, sources too long to read in one go, a stop halfway, and asking you a question.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
 - In our runs each agent was a session of its own, and the readers of `cold-reader` sat in a separate folder. The agents that Claude Code starts by itself work in your folder. `cold-reader` then only tells its readers not to look at the answers, and its verdict says so. We have not tried that way.
 - `icm-about-icm` made six new ICMs, and each passed a trial by a new agent. In the last one every rule we looked for came through from the source, and none of the private details we had planted in it.
-- `think-tank` carried out five projects: a checklist, a survey of repeated work, the building of `cold-reader` and of `decision-session`, and three papers for lending out tools. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
+- `think-tank` carried out six projects: a checklist, a survey of repeated work, the building of `cold-reader`, of `decision-session` and of `request-audit`, and three papers for lending out tools. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
 
 ## Credit and licence
 
