@@ -14,7 +14,7 @@
    - What did you do differently on purpose, or decide to do or not do, and what for?
    - Are there notes from the talk, a list of promises, an earlier debrief or, with software, a log?
 5. **Fix the borders.** Write the first and last moment of this talk. If the file or notes hold other talks too, use only this part.
-6. **Fix how to point.** Times if there are any; otherwise number the turns. With notes only, number the notes and write "from notes only" at the top.
+6. **Fix how to point.** Times if there are any; otherwise number the turns. In talks with software, lines spoken close together can stand in another order than they were heard: say so here, and rest no cause on the order alone. With notes only, number the notes and write "from notes only" at the top.
 7. **Skipped talks.** Give each talk since the last debrief a line in section 1. Debrief only the newest.
 
 If nobody can say the purpose, quote words of the talk that show it, marked `guessed`; else `unknown`.
