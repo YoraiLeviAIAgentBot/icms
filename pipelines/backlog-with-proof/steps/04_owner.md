@@ -6,6 +6,8 @@ Write: `items.txt`, `report.md`, then `answers.md` and `other.md`.
 
 ## The message
 
+If the tool can try a closing without doing it, try every closing you will propose, in the order of the letters. What it refuses is held by a lock: add it to `can stop a closing`. One closing can lock the next, such as the last open step of a goal.
+
 First `python3 tools/count.py runs/<run> items > runs/<run>/items.txt`. Without Python, write it yourself: all items by group, with title, proof and next step.
 
 ```
@@ -36,11 +38,12 @@ Why the pile grew: <one line>
 - **URGENT:** only if it goes wrong before an answer is likely.
 - **Groups:** one per verdict and `why`; rows whose `next` begins with `tell`, or that something in `can stop a closing` holds, form their own. Up to 10 items with titles; then "the rest in items.txt under <heading>". If the owner cannot open the folder: every title under the letters and questions, only counts for the rest.
 - **`(name this letter)`**, which "yes to all" does not cover, goes on a group if nothing in `undo` brings it back, if you would write to a person (a notice the list sends by itself does not count), or if a lock must be lifted first: say which, and why it is there.
+- **Duplicates:** if the item that stays lacks the asker's words, say "I copy them there first"; the yes to the letter covers that.
 - **Worth knowing:** at most 5, only where an act now saves something.
 - **Notes:** only for items that do not show the reason and date.
 - **Drops:** at most 10 a group.
 - **Questions:** one per `why`, those that settle most items first, at most 7. Name a lock or the words to the asker here too. Answered already in `answers.md`: say it is worked in with the next answer. Give the number of `ask` items not asked about.
-- **Rows whose latest round says `not read`:** own groups, marked "read by one agent only: name each id", outside "yes to all" and the count of the second agent.
+- **Rows whose latest round says `not read`:** if somebody else read the present verdict in an earlier round, they count as read. The others: own groups, marked "read by one agent only: name each id", outside "yes to all" and the count of the second agent.
 
 **Why the pile grew** needs three things: a cause with its count and ids from the rows; the same count for the last 10 items closed before this run; one act, by a named role, that would stop it. "41 of 120 were finished, never closed (A); of the last 10 closed, whoever released closed 9. To stop it: whoever releases, closes." Closed items unreadable, or without the cause: begin with `guess:`. No cause covers more than a few: write `unknown` and what to record from now on.
 

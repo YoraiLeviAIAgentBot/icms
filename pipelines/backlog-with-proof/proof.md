@@ -28,7 +28,7 @@ Where to look: for software, the version its users run; for a text, the page its
 | 3 | Does a record say it is done or checked, but you cannot look there? | `ask` | why: `cannot see <place>`; next: who can look, at what, and what should be there; nobody can: ask the owner whether the word of <who> is enough |
 | 4 | Did a later decision that still stands end it, or choose another way to the goal? | `replaced` | to; proof: the words, their date, who decided |
 | 5 | Without such a decision: does another item hold every part not yet seen? | `duplicate` | to; proof: the words in the other item that hold it |
-| 6 | Was it paused on purpose, for a reason that is true today? | `wait` | why: the reason; next: `look again YYYY-MM-DD: <at what>`, the day the reason can have changed. You can name no such day: `ask`, and suggest one |
+| 6 | Was it paused on purpose, for a reason that is true today? | `wait` | why: the reason; next: `look again YYYY-MM-DD: <at what>`, the day the reason can have changed. You can name no such day: `ask`, and suggest one. "Not our work today" alone is no pause |
 | 7 | Is there a fact, other than age, that makes it not worth doing, and that the owner has not refused before? | `propose-drop` | proof: the fact; next: `lost: <what goes with it>`; if the wish can come back (a yearly event), the wish itself, not only the notes |
 | 8 | Has work on it begun? | `resume` | proof: what exists; next: the missing part, and who has it if somebody is on it now |
 | 9 | Is it still missing or still failing, and did nobody take the wish back? | `not-started` | proof: where you saw that; if you cannot look there: `not seen; no work found in <records>`; next: the first act. Only the owner can see it: `ask` |
@@ -36,6 +36,8 @@ Where to look: for software, the version its users run; for a text, the page its
 
 Cases:
 
+- **An old "stop" or "later"** (questions 4 and 6): look for later words that lift it, wholly or in part, also if they do not name it. The last word counts.
+- **A record says it is repaired, and nobody has tried it in its place:** `ask` (question 3). A record says that parts are missing: `resume`.
 - **The decision chose another way:** `replaced` only if you saw the new way working or an open item holds it (put that item in `to`). Otherwise go on, and write "rewrite for <decision>" in `next`.
 - **The owner's answer ends the item** ("nobody knows any more, close it"): `replaced`, `to` is `answers.md`, proof: their words, whatever questions 1 and 3 say. With a condition ("if nobody misses it"): only when somebody who would know says that it holds; until then `ask`, next: who that is.
 - **The other item is empty or lacks a part:** it does not hold the goal. Go on.

@@ -14,7 +14,7 @@ Make the folder `second/`, then: `python3 tools/count.py runs/<run> draw > runs/
 
 It draws every row that could close (`done`, `duplicate`, `replaced`, `propose-drop`) and, from the others, 10 or a tenth of the list, whichever is more, with some from every batch. If the file is empty, the check of step 2 fails: repair the rows and draw again. Without Python, take the same, the others at even steps, all in the order of the list.
 
-Then start the new agent with "Read AGENTS.md, then do step 3 for runs/<run>" and nothing about your verdicts. If you cannot, ask the person to paste that in a new conversation in this folder. Not possible either: write `not read: <why>` in the `_result.md` of this round.
+Then start the new agent with "Read AGENTS.md, then do step 3 for runs/<run>" and nothing about your verdicts. If you cannot, ask the person to paste that in a new conversation in this folder. No free place just now: go on with what you can, and try again for an hour. Not possible either: write `not read: <why>` in the `_result.md` of this round.
 
 ## B. Read (the new agent only)
 
@@ -31,12 +31,12 @@ Write: `second/<round>_rows.tsv`, then `second/<round>_result.md`.
 
 ## C. After a batch came back
 
-1. Move `rows/<batch>.tsv` to `old/<round>_<batch>.tsv`, and judge the whole batch again by step 2. File in `old/` there and rows complete: this is done.
-2. In the other batches, check the rows with the same `why` as the wrong one. If any row there gets a new verdict or `to` with which it could close, write its id in `second/<next round>_changed.txt` at once. The same for rows that act 5 of step 2 changes now.
+1. Move `rows/<batch>.tsv` to `old/<round>_<batch>.tsv`, and judge the whole batch again by step 2. File in `old/` there and rows complete: this is done. If more than 100 rows came back: sort the wrong ones by cause, open again in full every row where such a cause can be at work, and copy the others unchanged; the report says so.
+2. In the other batches, check the rows with the same `why` as the wrong one. If any row there gets a new verdict or `to` with which it could close, write its id in `second/<next round>_changed.txt` at once. The same for rows that act 6 of step 2 changes now.
 3. Draw the next round, `draw <batch> <batch> <changed id>` (ids without `#`) into `<next round>_ids.txt`, and start a new agent as in A.
 
 ## D. A row changed after it was read
 
-A row got a new verdict or `to` with which it could close, by an answer in step 4, by act 2 of step 5, or by act 5 of step 2 after a `pass - corrected`: write its id in `second/extra_changed.txt` at once, unless step 4 says it needs no reading. Only when all such rows are written, rename the file to `extra_ids.txt` (if that exists, `extra2_ids.txt`, a round `extra` too) and start a new agent as in A.
+A row got a new verdict or `to` with which it could close, by an answer in step 4, by act 2 of step 5, or by act 6 of step 2 after a `pass - corrected`: write its id in `second/extra_changed.txt` at once, unless step 4 says it needs no reading. Only when all such rows are written, rename the file to `extra_ids.txt` (if that exists, `extra2_ids.txt`, a round `extra` too) and start a new agent as in A.
 
-Check (working agent): the latest line of every batch is `pass`, or a result says `not read`; and the check of step 2 says `ok`. If a corrected row broke it: act 5 of step 2, then D.
+Check (working agent): the latest line of every batch is `pass`, or a result says `not read`; and the check of step 2 says `ok`. If a corrected row broke it: act 6 of step 2, then D.
