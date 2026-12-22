@@ -6,6 +6,8 @@ Start in the folder of the ICM you want and read its `AGENTS.md`. Each ICM is st
 |---|---|
 | make a new ICM | [pipelines/icm-about-icm/AGENTS.md](pipelines/icm-about-icm/AGENTS.md) |
 | test a text or picture on readers who know nothing about it, and repair it | [pipelines/cold-reader/AGENTS.md](pipelines/cold-reader/AGENTS.md) |
+| settle the open choices of a plan with the one person who can make them | [pipelines/decision-session/AGENTS.md](pipelines/decision-session/AGENTS.md) |
+| find out, with proof, what is still true on a list of old open items | [pipelines/backlog-with-proof/AGENTS.md](pipelines/backlog-with-proof/AGENTS.md) |
 | plan and run a project with several agents | [pipelines/think-tank/AGENTS.md](pipelines/think-tank/AGENTS.md) |
 
 ## Layout
