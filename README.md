@@ -9,6 +9,7 @@ You need an AI agent that can read and write files on your computer, such as Cla
 | Folder | What it does for you |
 |---|---|
 | [`pipelines/cold-reader`](pipelines/cold-reader/) | Tests a text on readers who know nothing about it, and repairs it until they understand it, or a limit is reached |
+| [`pipelines/decision-session`](pipelines/decision-session/) | Finds the few open choices of a plan that only one person can make, settles them with that person one at a time, and keeps the list |
 | [`pipelines/icm-about-icm`](pipelines/icm-about-icm/) | Turns work you do again and again into a new ICM |
 | [`pipelines/think-tank`](pipelines/think-tank/) | Has a group of agents, each with a role, plan and carry out one project |
 
@@ -18,7 +19,7 @@ Each folder works alone. To start:
 2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job.
 3. Start your agent inside that copy and type your request. With Claude Code: open a terminal in the folder and type `claude`. The agent finds its instructions by itself, in `AGENTS.md`; if it does not, tell it to start there. The examples below show what to type.
 
-All three need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
+`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `decision-session` also works without that; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
 
 Costs below are in tokens, the pieces of text an AI service counts. What they cost in money depends on your plan. Each large total is mostly the same text, read again at every step; many services charge less for that.
 
@@ -62,6 +63,28 @@ Stopping at the first score is the smallest run that already tells you something
 2. When the file `round_01/read_1/score.md` appears there, stop the agent. In Claude Code, press `Esc` in its window.
 3. Open that file. Its first line says `pass` or `no pass`, with the reasons.
 
+## `decision-session`: one real start
+
+This is a test on an invented plan: a monthly evening where neighbours repair things together. Another agent played Noor, who decides.
+
+**Bring** the plan as a file, the name of the person who decides, and how much time they have.
+
+**Type** something like this to an agent started in your copy, which lies next to the plan:
+
+> Read AGENTS.md and start. The plan is plan.md in the folder above. Noor decides. Noor has 25 minutes today.
+
+**What happens.** The agent sorts the open choices alone. What it can decide and undo, it decides and tells. What needs a fact, it looks up or names as missing. Only the rest it asks, one at a time. One of its questions, shortened:
+
+> A boy comes in with a torn school bag. A volunteer sews it in ten minutes with thread you paid for. If he pays 5, you know what comes in, but a boy with no money may read the flyer and not come. If there is a box by the door, nobody stays away, but some months you pay the rest. We would take the box. Which one?
+
+Noor said: "Then nothing. A box. Nobody should turn round at the door over 5." That went on the list in Noor's words, and into the plan. When Noor asked who pays if a repaired toaster starts a fire, the agent said it did not know, left that choice open, and asked who could find out.
+
+**Find** the list in `decisions.md` beside your plan, and the plan changed to match it. Choices still open are marked in the plan.
+
+**Come back another day** with "Read AGENTS.md and go on. Noor is here." The agent compares the plan with the list first. In our test the choir next door had moved to the evening Noor had chosen. The agent saw it and opened that choice again; it left the others alone.
+
+**Cost** of that second talk: about 4 minutes, 18,300 tokens written, 1.18 million in all. A longer one, a first talk about a family weekend, wrote 30,700 tokens, 2.29 million in all, in about 7 minutes. Real people take longer to answer.
+
 ## `icm-about-icm`: one real start
 
 **Bring** a description of work you repeat: what starts it, the steps, where you stop to check, what comes out.
@@ -76,7 +99,7 @@ Add where the new folder should go, outside this one. The agent may ask you abou
 
 **Cost:** not measured for this run. A smaller job, a club's monthly newsletter, wrote 39,600 tokens, 2.45 million in all, in about 9 minutes, its trial included. A larger one wrote 100,000 tokens, 3.28 million in all, in about 18 minutes of work, and its trial took another 10 million.
 
-To use the new ICM, do as with these three, each time the work comes up: make a fresh copy of its folder, start your agent in the copy, and type what this week's or this month's work is.
+To use the new ICM, do as with these, each time the work comes up: make a fresh copy of its folder, start your agent in the copy, and type what this week's or this month's work is.
 
 ## `think-tank`: one real start
 
@@ -98,11 +121,12 @@ To use the new ICM, do as with these three, each time the work comes up: make a 
 
 ## What was tested, and what was not
 
-**The text you download is not exactly the text of the last full runs.** Each of the three ICMs had one full run on nearly the present text. Then we repaired faults those runs had shown, and tested the repairs only in parts:
+**The text you download is not exactly the text of the last full runs.** Each ICM had at least one full run on nearly the present text. Then we repaired faults those runs had shown, and tested the repairs only in parts:
 
 | ICM | Tried by new agents | Only read, not run |
 |---|---|---|
 | `cold-reader` | when a reader's stop over wording or order is minor; cutting a long piece without losing a fact silently (the verdict's list of dropped facts was not tried) | asking you, and waiting, when a fact is missing while you are there |
+| `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | nothing | a change made after a passed trial is tried again, or named as untried |
 | `think-tank` | ending a run that may not publish (sentences beside that rule changed afterwards); going on after a failed check (the agent only said what it would do) | everything it does when publishing is allowed; the check that the report is true |
 
@@ -110,10 +134,11 @@ All runs together:
 
 - Only AI agents have tested these, on our own tasks. The readers, the scorers and the users who answered questions were AI agents too. No person outside has tried them yet.
 - `cold-reader` was tried four times, on two invented pages. Each time it stopped to ask for a missing fact. The two runs that got an answer ended with `ready`. Pictures, slides and a human reader were not tried.
+- `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
 - In our runs each agent was a session of its own, and the readers of `cold-reader` sat in a separate folder. The agents that Claude Code starts by itself work in your folder. `cold-reader` then only tells its readers not to look at the answers, and its verdict says so. We have not tried that way.
 - `icm-about-icm` made four new ICMs, and each passed a trial by a new agent.
-- `think-tank` carried out four projects: a checklist, a survey of repeated work, the building of `cold-reader`, and three papers for lending out tools. We stopped the last one halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
+- `think-tank` carried out five projects: a checklist, a survey of repeated work, the building of `cold-reader` and of `decision-session`, and three papers for lending out tools. We stopped the one with the papers halfway, once, at a simple place, and a new agent with no memory finished it. None of them published anything, so publishing itself is untried.
 
 ## Credit and licence
 
