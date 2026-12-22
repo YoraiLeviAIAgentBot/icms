@@ -10,6 +10,7 @@ You need an AI agent that can read and write files on your computer, such as Cla
 |---|---|
 | [`pipelines/backlog-with-proof`](pipelines/backlog-with-proof/) | Goes through a list of old open items, says of each with proof what is still true, and closes only what the owner approves |
 | [`pipelines/cold-reader`](pipelines/cold-reader/) | Tests a text on readers who know nothing about it, and repairs it until they understand it, or a limit is reached |
+| [`pipelines/conversation-debrief`](pipelines/conversation-debrief/) | Goes through a talk you have again and again, such as lessons or support calls, checks whether your last changes helped, and gives you at most five points for the next one |
 | [`pipelines/decision-session`](pipelines/decision-session/) | Finds the few open choices of a plan that only one person can make, settles them with that person one at a time, and keeps the list |
 | [`pipelines/icm-about-icm`](pipelines/icm-about-icm/) | Turns work you do again and again into a new ICM |
 | [`pipelines/request-audit`](pipelines/request-audit/) | Finds everything one person asked for over weeks or months, and shows with proof what became of each request |
@@ -18,10 +19,10 @@ You need an AI agent that can read and write files on your computer, such as Cla
 Each folder works alone. To start:
 
 1. Get the files: on GitHub, choose Code, then Download ZIP, and unpack it. Or run `git clone`.
-2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job; only `backlog-with-proof` keeps one copy for one list, run after run.
+2. Copy the one folder you want, for example `cold-reader`, to a place of your own. Use a fresh copy for each job; only two keep one copy, run after run: `backlog-with-proof` for one list, `conversation-debrief` for all your talks.
 3. Start your agent inside that copy and type your request. With Claude Code: open a terminal in the folder and type `claude`. The agent finds its instructions by itself, in `AGENTS.md`; if it does not, tell it to start there. The examples below show what to type.
 
-`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `backlog-with-proof` and `request-audit` need one for a second reading; without that they ask you to open a second conversation. `decision-session` also works alone; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
+`cold-reader`, `icm-about-icm` and `think-tank` need an agent that can start other agents, because a new agent, with no memory of the work, does the testing. `backlog-with-proof` and `request-audit` need one for a second reading; without that they ask you to open a second conversation. `conversation-debrief` works alone. `decision-session` also does; it then checks its own work and says so. Claude Code can do this by itself; you set nothing up. Our own tests started the agents in another way, so with Claude Code's own agents `cold-reader` is still untried (more under "What was tested").
 
 Costs below are in tokens, the pieces of text an AI service counts. What they cost in money depends on your plan. Each large total is mostly the same text, read again at every step; many services charge less for that.
 
@@ -84,6 +85,29 @@ Stopping at the first score is the smallest run that already tells you something
 1. While the agent works, keep the folder `stages/03_rounds/output/` open in your file browser.
 2. When the file `round_01/read_1/score.md` appears there, stop the agent. In Claude Code, press `Esc` in its window.
 3. Open that file. Its first line says `pass` or `no pass`, with the reasons.
+
+## `conversation-debrief`: one real start
+
+The example is invented: the organiser of a village fair calls the hall manager every two weeks. It is in the folder, under `example/`.
+
+**Bring** the transcript of the talk that just ended, or notes you wrote right after it. If the talk was recorded, everyone in it must have known and agreed; the agent asks this before it opens the transcript.
+
+**Type** this to an agent started in your copy:
+
+> Read AGENTS.md. Debrief my talk of 16 March with the hall manager. I will give you the transcript after your first questions.
+
+**What happens.** The agent asks at most five questions, such as what the talk was for. Then it looks first at what you changed last time: did the moment come up, did you do it, did the old fault come back? Only then does it look for new faults. A fault needs a cost it can point to; what anybody felt is never written down. It proposes at most three changes and tries each on the old talk. That can show harm, never that the change works. You decide.
+
+**Find** in `records/<your talks>/`: the record, one debrief per talk, and `next-talk.md`, the page to read right before the next one. From the example:
+
+> 2. Tell her: it was thirty stalls last year, not forty.
+> 3. When I write a choice down, read it aloud as I write.
+
+**Come back after the next talk** with the same sentence, in the same copy. Set a reminder: without one, expect to stop after a few talks.
+
+**Keep your copy private.** It holds words from real talks.
+
+**Cost:** not measured for one debrief.
 
 ## `decision-session`: one real start
 
@@ -174,6 +198,7 @@ For whoever does the work, `output/requests.md` has one row per request: the wor
 |---|---|---|
 | `backlog-with-proof` | an owner who ends an item, also with a condition; bringing back an item somebody objects to | the line for an ending with a condition, other small repairs, and all changes made after the first real list (see below) |
 | `cold-reader` | when a reader's stop over wording or order is minor; cutting a long piece without losing a fact silently (the verdict's list of dropped facts was not tried) | asking you, and waiting, when a fact is missing while you are there |
+| `conversation-debrief` | on notes, run again after the repairs: at most five questions before and five after, and the silence of notes is not taken as "it did not happen" | all changes made after the trial with a transcript, for a debrief that has a transcript; the last repairs, such as telling you what was seen when a change only seemed to help |
 | `decision-session` | checking the talk before the plan is changed; opening a settled choice again when a fact changes | sixteen lines changed after the last trial |
 | `icm-about-icm` | comparing the new ICM with its source line by line; judging whether the trial's result is right, not only whether it finished | a change made after a passed trial is tried again, or named as untried |
 | `request-audit` | 37 concrete cases with three new agents, such as something a supplier confirmed but that has not happened yet, or two people who want opposite things | the lines for using a second session or no second reader at all, for an answer with only secrets left open, for a change after a passed check, and all changes made after the first real project (see below) |
@@ -184,6 +209,7 @@ All runs together:
 - Only AI agents have tested these, on our own tasks. The readers, the scorers and the users who answered questions were AI agents too. No person outside has tried them yet.
 - `backlog-with-proof` was tried on two invented lists: 79 items, and 29 branches that were never merged. Of the 108 verdicts, 104 agreed with the answers we had written down before, 3 could be defended, and 1 was wrong; both readers missed that one, and the branch stayed. Of 48 closings, one was brought back later, because a visitor found that the thing did not work, and one rested on a condition nobody had confirmed; we changed the text for the second. Then it judged a real list: 340 open items of our own, in about 1.7 million tokens (written and newly read). The second reader took 109 of them; 21 were wrong and were corrected. The other verdicts have been read by one agent only. The owner, here an agent too, approved 58 closings by letter: the ICM closed 37, and left 21 open because the list itself held them locked and the owner had not been told. We added a trial of every closing before the owner is asked, and other repairs; they have only been read, not run. Not tried: a whole list judged twice, a second message to the owner, a month without an answer, and working without Python.
 - `cold-reader` was tried four times, on two invented pages. Each time it stopped to ask for a missing fact. The two runs that got an answer ended with `ready`. Pictures, slides and a human reader were not tried.
+- `conversation-debrief` was tried on two invented series. With transcripts, three talks of 111 to 120 turns: 7 of the 8 things we had hidden were judged right, 1 half right. With notes only, two talks: 11 of 12 right, 1 half right; the same notes once more after repairs gave the same score. Those who wrote the ICM had read the list of kinds of traps, so the scores may be too good. Nobody knows yet whether its advice helps a real person, or whether people keep it up. Not tried: talks of more than two people, and a debrief stopped halfway (only single cases of it).
 - `decision-session` was tried on three invented plans, in five sessions, one of them with nobody there to answer. The first trial had to guess once where it should not have; we repaired that, and the next two did not. Not tried: teaching someone a subject before they choose, two people deciding one choice together, and asking by message over several days. Its limit: a person who says "the second one" without having understood is taken at their word.
 - `request-audit` was tried on two invented cases. In the first it found all 48 requests and judged 46 rightly; it called two done that were not, and we changed that rule. In the second it found all 22 and judged 14 as our answers did. Five of the other eight were confirmed but still ahead: our answers called them done, the ICM says `in progress`, and we kept that. Then it was run once on a real project: five days of long conversations. It found many open requests nobody had listed. Its last reader refused the first answer: one request called done was not, and several said to be untold had been told. We changed the rules that let this through, and other places where the agent had to guess. Those changes have only been read, not run. Not tried: a stop halfway, and asking you a question.
 - **`ready` can be wrong.** Two scorers can name different missing facts for the same failed read; we saw it happen. `ready` needs two passing reads in a row, which lowers the chance of a wrong `ready` but does not remove it.
