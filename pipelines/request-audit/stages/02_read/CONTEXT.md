@@ -24,4 +24,4 @@ You may share the sources out to helpers. Give each some S numbers and the line:
 - No source except `list` and `work` is still `open`.
 - Every source in state `read` or `part` has a finds file with an `end 1` line.
 
-Numbers: sources = read + part + unreadable + missing (without `list` and `work`); passages; finds.
+Numbers: sources = read + part + unreadable + missing (without `list` and `work`); passages; finds. Name every `missing` source beside them: the sum hides it.

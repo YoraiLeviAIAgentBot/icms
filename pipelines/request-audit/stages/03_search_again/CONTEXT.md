@@ -7,7 +7,7 @@
 
 ### A. Go backwards from the traces
 1. Fill table 2 of each finds file. For `list` and `work`, make a finds file and set their state. A trace is:
-   - in every source: what others said to or about the person's wishes: promises, "as you asked", "done", questions back, excuses
+   - in every source: what others said to or about the person's wishes: promises, "as you asked", "done", questions back, excuses. "I understand" and small talk are none
    - in the list: every item
    - in the work: every page, part or function at the top level
 2. Ask of each trace: which find does it answer? Write the find ids in `answers`. If there is none, go to the place and date it points to and look again:
@@ -27,11 +27,11 @@ If you must do it yourself: follow that file, but go from the last source to the
 ### C. After each round
 1. Add every `miss` and `add` as a find, way `sample`, and write its id behind the word: `miss S04-9`. If you disagree with a `miss`, add it as `doubtful`.
 2. Read each source with a miss again in full. New finds get way `again`. Write `read again, round <r>` in its note in `output/sources.md`.
-3. Have new rounds tested, by a new reader if you can, until one has 0 misses or all passages were sampled.
-4. Three rounds with a miss: read every source once more, write `stopped after 3` as the last line of `output/sample.md`, and go on.
+3. Before each new round, write `output/sampled.md`: the S and passage numbers already sampled, and nothing else, so that the new reader stays blind. Have new rounds tested, by a new reader if you can, until one has 0 misses or all passages were sampled.
+4. Three rounds with a miss: read all words of the person once more, those of others where the person's words need them, write `stopped after 3` as the last line of `output/sample.md`, and go on.
 
 ## Output
-Table 2 and new finds in `output/finds/`; `output/sample.md`
+Table 2 and new finds in `output/finds/`; `output/sample.md`; from round 2, `output/sampled.md`
 
 ## Check
 - Every source in state `read` or `part`, the list and the work included, has an `end 2` line.

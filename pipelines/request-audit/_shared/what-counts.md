@@ -11,6 +11,8 @@ The giver's line in `input/job.md` comes first. It leaves out only what it names
 | a question that is an ask ("can the menu go on top?") | request |
 | a question that only wants an answer | request only if it was not answered on the spot |
 | a limit or rule ("never show my address") | request |
+| how the work is to be shown, explained or walked through | request |
+| something the giver left out, but the work itself has a part about it | request, `doubtful` |
 | someone else's wish that the person passes on | request, unless they add that they do not want it |
 | a wish that comes with "do nothing yet" | request, `doubtful` |
 | words that repeat, change, postpone or cancel an earlier wish, or say that it works, is good, or that something else will do | no new wish, but always a find |
@@ -24,5 +26,5 @@ The giver's line in `input/job.md` comes first. It leaves out only what it names
 
 - one message by the person; those by others count as none
 - one comment, one slide, one picture
-- in a talk written down word for word: one turn of the person
+- in a talk written down word for word: one turn of the person. A turn of only "mm-hm", an echo or noise counts as none, unless it answers a question
 - in a document or in notes: one section with a heading; without headings, one paragraph

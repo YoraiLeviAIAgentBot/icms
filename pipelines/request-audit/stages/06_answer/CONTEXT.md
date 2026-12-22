@@ -6,7 +6,7 @@
 ## Do
 1. Take the open rows: `partly`, `in progress`, `not checked`, `not done`, and every row with told `wrong` or a part `on hold`.
 2. Group them by what the person wanted them for (`for`). A row with `not said` goes under a heading that names what does not work, or into the last sentence, never under a reason.
-3. Copy the template to `output/answer.md` and fill it: half a page, at most 300 words, in the language set in `input/job.md`, in everyday words.
+3. Copy the template to `output/answer.md` and fill it: half a page, at most 300 words (450 with more than 30 open rows), in the language set in `input/job.md`, in everyday words.
    - "Ready, and nobody told you" takes the `done` rows with told `no`.
    - A part known to be `missing` goes under "What you still do not have", also when its row is `not checked`. What was `not seen` goes under "What I could not see".
    - `arranged` parts go under "Where it stands", in one sentence: confirmed, not yet happened. So does what is `on hold`; it is not lacking. If what they waited for has come, say that they can decide now. What is in `conflict` goes only under "One question".

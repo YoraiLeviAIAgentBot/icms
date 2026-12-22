@@ -13,6 +13,8 @@ Copy the template to `output/requests.md`. Take the finds in order of date, thos
 5. Still unsure: two rows, each naming the other in `stands now`.
 6. `change`, `cancel` and `accept` go to the row they speak about. If one find speaks about two rows, split it into two finds first. If its row does not exist, look for the earlier words; not found, make the row from this find.
 
+With hundreds of finds, decide the rows by reading, and let a script build the table and count.
+
 Fill columns 1-7:
 
 - `first words`: the earliest words, copied, never changed.

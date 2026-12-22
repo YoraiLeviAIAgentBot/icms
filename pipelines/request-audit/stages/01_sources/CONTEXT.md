@@ -17,8 +17,8 @@
 2. Copy the template to `output/sources.md`. One row per source. A source of more than about 10,000 words is split by date or page: one row per piece, each with its own S number. A recording and its transcript are one source: read the transcript.
 3. The task list and the work get rows too, kind `list` and `work`. Remarks the person wrote inside the work are a source of their own, kind `comment`.
 4. Open each source once. If one does not open, try another tool or format, a larger view, a transcript. Still nothing: `unreadable`. The others stay `open`.
-5. Try to get into the work where the person looks at it.
-6. Send the giver ONE message with everything you need: blanks, files that do not open, files spoken of but not given, access to the work. If you cannot start another agent, say that you will need a second session at steps 3 and 6. Then go on; until a reply comes, use the table above.
+5. Try to get into the work where the person looks at it. A page may load its parts by script: open it in a browser, since its plain text can be the cover only.
+6. Send the giver ONE message with everything you need: blanks, files that do not open, files spoken of but not given, access to the work. If you cannot start another agent, say that you will need a second session at steps 3 and 6. Then go on; until a reply comes, use the table above. If the giver wants no questions now, put them into the answer (step 6).
 
 No sources at all: say so and stop.
 

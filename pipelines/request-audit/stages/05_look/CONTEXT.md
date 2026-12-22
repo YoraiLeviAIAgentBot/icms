@@ -6,9 +6,9 @@ If you made the work and can start another agent, give this step away: "You are 
 `input/job.md`, `output/requests.md`, table 2 of the files in `output/finds/`, the work, any source they name
 
 ## Do
-Write each row before the next.
+Write each row before the next. More than 40 rows: go in groups of 20, and write each group before the next.
 
-1. Go where the person looks: their address, file or device. Use it as they would: press, submit, print. Search under other names before you call it missing.
+1. Go where the person looks: their address, file or device. Use it as they would: press, submit, print. Search under other names before you call it missing. Before you call it there, search the work for a second place that says otherwise.
 2. Judge every part that is not dropped or on hold: `there` (seen working), `missing` (absent, or broken when tried), `not seen` (could not be opened or tried), `arranged` (below). Split a part if only half of it is there.
 3. Take the first status that fits:
 
@@ -30,6 +30,7 @@ Hard cases:
 - **Parts in `conflict`**: `missing`, as nothing agreed exists; if one was made, judge each as it is. Begin `proof` with "conflict" and say what was made.
 - **You cannot open it, but the person used it and wrote that it works**: `there`. Write in `proof`: "seen by the person only", the day and the find id. "Thanks" for a report is not enough. A dated photo counts for what it shows.
 - **Trying it would send, pay, delete or go public**: do not, unless `input/job.md` allows it.
+- **It works only with a service you cannot use**: `not seen`, also when it worked with made-up data. Write in `proof` what you tried.
 - **Taste** ("calmer", "more professional"): approved by the person after seeing it: `there`. Changed, no word from them: `not seen`. Not changed: `missing`.
 - **Its time is over** (a notice for one week): judge how it was then. The person's words ("seen by the person only") or a dated picture show it: `there`. Only the maker says so: `not seen`.
 - **A rule** ("never show my address"): look everywhere it applies. One breach: `missing`.
@@ -41,7 +42,7 @@ Hard cases:
 5. `told`: does the person know how it stands now? Give the trace or find id.
    - `yes`: a message to them says it, or their own words show it
    - `wrong`: they were told it is done, a part is `missing`, and nothing shows that they know
-   - `no`: neither. A question, a list they do not read, or a message from before it was there, is not telling
+   - `no`: neither, after you searched the sources themselves for the thing by name; your own short trace lines are not enough. "It is ready" about the whole tells nothing about one thing in it. A question, a list they do not read, or a message from before it was there, is not telling
    - `unproven`: only for `not checked`: told something you cannot confirm; write what
 
 ## Output
